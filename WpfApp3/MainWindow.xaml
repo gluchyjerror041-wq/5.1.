@@ -1,0 +1,34 @@
+﻿<Window x:Class="SimpleDrawingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рисовалка" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+        <!-- Панель инструментов -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" 
+                    Background="LightGray" Height="40">
+
+            <TextBlock Text="Инструменты:" VerticalAlignment="Center" Margin="10,0,5,0" FontWeight="Bold"/>
+
+            <Button Content="Линия" Click="LineButton_Click" Width="60" Margin="5"/>
+            <Button Content="Круг" Click="CircleButton_Click" Width="60" Margin="5"/>
+            <Button Content="Прямоугольник" Click="RectangleButton_Click" Width="100" Margin="5"/>
+
+            <Separator Width="20" Background="Transparent"/>
+
+            <Button Content="Очистить" Click="ClearButton_Click" Width="80" Margin="5" Background="LightCoral"/>
+            <Button Content="Сохранить" Click="SaveButton_Click" Width="80" Margin="5" Background="LightGreen"/>
+
+        </StackPanel>
+
+        <!-- Холст для рисования -->
+        <Canvas x:Name="DrawingCanvas" 
+                Background="White" 
+                MouseDown="DrawingCanvas_MouseDown"
+                MouseMove="DrawingCanvas_MouseMove"
+                MouseUp="DrawingCanvas_MouseUp">
+        </Canvas>
+
+    </DockPanel>
+</Window>
